@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>DRRS - Dashboard</title>
+
+<link rel="stylesheet" href="/style.css">
+```
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            DR
+        </div>
+
+        <div>
+            <h2>DRRS</h2>
+            <span>Cloud Data System</span>
+        </div>
+
+    </div>
+
+    <nav>
+
+        <a href="/index.html" class="active">
+            Dashboard
+        </a>
+
+        <a href="/add-data.html">
+            Add Data
+        </a>
+
+        <a href="/records.html">
+            Verified Records
+        </a>
+
+        <a href="/classification.html">
+            Classification
+        </a>
+
+        <a href="/validation.html">
+            Validation Report
+        </a>
+
+        <a href="/status.html">
+            System Status
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <p>Data Redundancy</p>
+
+        <small>Removal System v1.0</small>
+
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+    <!-- HEADER -->
+    <header class="topbar">
+
+        <div>
+
+            <h1>
+                Data Redundancy Dashboard
+            </h1>
+
+            <p>
+                Monitor your cloud data system.
+            </p>
+
+        </div>
+
+        <div class="system-badge">
+
+            <span></span>
+
+            System Online
+
+        </div>
+
+    </header>
+
+
+    <!-- STATISTICS -->
+    <section class="stats">
+
+        <!-- TOTAL -->
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                TR
+            </div>
+
+            <div>
+
+                <p>
+                    Total Records
+                </p>
+
+                <h2 id="totalRecords">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- UNIQUE -->
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                U
+            </div>
+
+            <div>
+
+                <p>
+                    Unique Records
+                </p>
+
+                <h2 id="uniqueRecords">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- REDUNDANT -->
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                R
+            </div>
+
+            <div>
+
+                <p>
+                    Redundant Records
+                </p>
+
+                <h2 id="duplicateRecords">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- FALSE POSITIVE -->
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                FP
+            </div>
+
+            <div>
+
+                <p>
+                    False Positives
+                </p>
+
+                <h2 id="falsePositiveRecords">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WELCOME -->
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+                Welcome to Data Redundancy Removal System
+            </h2>
+
+            <p>
+                This dashboard provides an overview
+                of your data validation system.
+            </p>
+
+        </div>
+
+        <div class="status-box">
+
+            <div class="status-dot"></div>
+
+            <div>
+
+                <strong>
+                    System is running normally
+                </strong>
+
+                <p>
+                    Use the menu on the left to manage
+                    and validate your data.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SYSTEM FEATURES -->
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+                System Features
+            </h2>
+
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    A
+                </div>
+
+                <div>
+
+                    <p>
+                        Add Data
+                    </p>
+
+                    <strong>
+                        Validate new records
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    V
+                </div>
+
+                <div>
+
+                    <p>
+                        Verification
+                    </p>
+
+                    <strong>
+                        Check unique records
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    R
+                </div>
+
+                <div>
+
+                    <p>
+                        Redundancy
+                    </p>
+
+                    <strong>
+                        Detect duplicate data
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    C
+                </div>
+
+                <div>
+
+                    <p>
+                        Classification
+                    </p>
+
+                    <strong>
+                        View validation history
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        Data Redundancy Removal System
+        © 2026
+
+    </footer>
+
+</main>
+```
+
+</div>
+
+<script>
+
+/* =========================================
+   LOAD DASHBOARD STATISTICS
+========================================= */
+
+async function loadStatistics() {
+
+    try {
+
+        const response = await fetch("/statistics");
+
+        if (!response.ok) {
+            throw new Error(
+                "Server returned status " + response.status
+            );
+        }
+
+        const data = await response.json();
+
+        console.log("Dashboard statistics:", data);
+
+
+        /* TOTAL RECORDS */
+
+        document.getElementById("totalRecords")
+            .textContent = Number(data.total) || 0;
+
+
+        /* UNIQUE RECORDS */
+
+        document.getElementById("uniqueRecords")
+            .textContent = Number(data.unique) || 0;
+
+
+        /* REDUNDANT RECORDS */
+
+        document.getElementById("duplicateRecords")
+            .textContent = Number(data.duplicates) || 0;
+
+
+        /* FALSE POSITIVE RECORDS */
+
+        document.getElementById("falsePositiveRecords")
+            .textContent = Number(data.falsePositives) || 0;
+
+
+    } catch (error) {
+
+        console.error(
+            "Dashboard statistics error:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   FIRST LOAD
+========================================= */
+
+loadStatistics();
+
+
+/* =========================================
+   AUTO REFRESH
+   Refresh every 5 seconds
+========================================= */
+
+setInterval(
+    loadStatistics,
+    5000
+);
+
+</script>
+
+</body>
+
+</html>

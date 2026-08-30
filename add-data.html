@@ -1,0 +1,509 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Data - DRRS</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                DR
+            </div>
+
+            <div>
+
+                <h2>DRRS</h2>
+
+                <span>
+                    Cloud Data System
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="index.html">
+                Dashboard
+            </a>
+
+            <a href="add-data.html" class="active">
+                Add Data
+            </a>
+
+            <a href="verified-records.html">
+                Verified Records
+            </a>
+
+            <a href="classification.html">
+                Classification
+            </a>
+
+            <a href="validation-report.html">
+                Validation Report
+            </a>
+
+            <a href="system-status.html">
+                System Status
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <p>
+                Data Redundancy
+            </p>
+
+            <small>
+                Removal System v1.0
+            </small>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="main">
+
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>
+                    Add & Validate Data
+                </h1>
+
+                <p>
+                    Add new data and verify it before storing.
+                </p>
+
+            </div>
+
+
+            <div class="system-badge">
+
+                <span></span>
+
+                System Online
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================================
+             ADD DATA
+        ========================================== -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>
+                        Verify & Add Data
+                    </h2>
+
+                    <p>
+                        Enter a name and email address.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form
+                id="dataForm"
+                class="data-form"
+                novalidate
+            >
+
+
+                <!-- NAME -->
+
+                <div class="input-group">
+
+                    <label for="name">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter full name"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="input-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <!--
+                        IMPORTANT:
+                        type="text" is intentional.
+
+                        We want the SERVER to validate
+                        the email and classify invalid
+                        data as FALSE POSITIVE.
+                    -->
+
+                    <input
+                        type="text"
+                        id="email"
+                        placeholder="Enter email address"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                    id="submitButton"
+                >
+                    Verify & Add Data
+                </button>
+
+
+            </form>
+
+
+            <!-- MESSAGE -->
+
+            <div
+                id="message"
+                style="margin-top: 20px;"
+            ></div>
+
+
+        </section>
+
+
+        <!-- =========================================
+             INFORMATION
+        ========================================== -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>
+                        Validation Process
+                    </h2>
+
+                    <p>
+                        The system checks your data before saving it.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="status-box">
+
+                <div class="status-dot"></div>
+
+                <div>
+
+                    <strong>
+                        Automatic Data Validation
+                    </strong>
+
+                    <p>
+                        The system checks whether the email
+                        is valid and whether the data already exists.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            Data Redundancy Removal System
+            © 2026
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================== -->
+
+<script>
+
+const form =
+    document.getElementById("dataForm");
+
+const message =
+    document.getElementById("message");
+
+const submitButton =
+    document.getElementById("submitButton");
+
+
+/* =========================================
+   SUBMIT FORM
+========================================== */
+
+form.addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+
+        const name =
+            document
+                .getElementById("name")
+                .value
+                .trim();
+
+
+        const email =
+            document
+                .getElementById("email")
+                .value
+                .trim();
+
+
+        /* =====================================
+           BASIC EMPTY CHECK
+        ===================================== */
+
+        if (!name || !email) {
+
+            message.innerHTML =
+                "Please enter name and email.";
+
+            return;
+        }
+
+
+        /* =====================================
+           DISABLE BUTTON
+        ===================================== */
+
+        submitButton.disabled = true;
+
+        submitButton.textContent =
+            "Checking...";
+
+
+        message.innerHTML =
+            "Validating data...";
+
+
+        try {
+
+            /* =================================
+               SEND DATA TO NODE.JS
+            ================================= */
+
+            const response =
+                await fetch(
+                    "/add-user",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            name: name,
+                            email: email
+                        })
+                    }
+                );
+
+
+            /* =================================
+               READ SERVER RESPONSE
+            ================================= */
+
+            let data;
+
+            try {
+
+                data =
+                    await response.json();
+
+            } catch (jsonError) {
+
+                data = {
+                    success: false,
+                    message:
+                        "Invalid server response."
+                };
+
+            }
+
+
+            /* =================================
+               SHOW MESSAGE
+            ================================= */
+
+            message.innerHTML =
+                data.message ||
+                "Data processing completed.";
+
+
+            /* =================================
+               UNIQUE DATA
+            ================================= */
+
+            if (
+                data.classification ===
+                "UNIQUE"
+            ) {
+
+                form.reset();
+
+                console.log(
+                    "UNIQUE DATA:",
+                    data
+                );
+
+            }
+
+
+            /* =================================
+               REDUNDANT DATA
+            ================================= */
+
+            else if (
+                data.classification ===
+                "REDUNDANT"
+            ) {
+
+                console.log(
+                    "REDUNDANT DATA:",
+                    data
+                );
+
+            }
+
+
+            /* =================================
+               FALSE POSITIVE
+            ================================= */
+
+            else if (
+                data.classification ===
+                "FALSE POSITIVE"
+            ) {
+
+                console.log(
+                    "FALSE POSITIVE:",
+                    data
+                );
+
+            }
+
+
+            /* =================================
+               OTHER SERVER ERROR
+            ================================= */
+
+            else if (!response.ok) {
+
+                console.log(
+                    "SERVER ERROR:",
+                    data
+                );
+
+            }
+
+
+        } catch (error) {
+
+            console.error(
+                "REQUEST ERROR:",
+                error
+            );
+
+
+            message.innerHTML =
+                "Cannot connect to server. " +
+                "Please make sure Node.js server is running.";
+
+        }
+
+
+        /* =====================================
+           ENABLE BUTTON
+        ===================================== */
+
+        submitButton.disabled = false;
+
+        submitButton.textContent =
+            "Verify & Add Data";
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>
+```

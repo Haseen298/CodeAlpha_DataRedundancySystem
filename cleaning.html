@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>DRRS - Data Cleaning</title>
+
+<link rel="stylesheet" href="/style.css">
+```
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            DR
+        </div>
+
+        <div>
+
+            <h2>DRRS</h2>
+
+            <span>
+                Cloud Data System
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <nav>
+
+        <a href="/index.html">
+            Dashboard
+        </a>
+
+        <a href="/add-data.html">
+            Add Data
+        </a>
+
+        <a href="/records.html">
+            Verified Records
+        </a>
+
+        <a href="/classification.html">
+            Classification
+        </a>
+
+        <a href="/cleaning.html" class="active">
+            Data Cleaning
+        </a>
+
+        <a href="/validation.html">
+            Validation Report
+        </a>
+
+        <a href="/status.html">
+            System Status
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <p>
+            Data Redundancy
+        </p>
+
+        <small>
+            Removal System v1.0
+        </small>
+
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <div>
+
+            <h1>
+                Data Cleaning
+            </h1>
+
+            <p>
+                Scan and clean redundant data.
+            </p>
+
+        </div>
+
+
+        <div class="system-badge">
+
+            <span></span>
+
+            System Online
+
+        </div>
+
+    </header>
+
+
+    <!-- CLEANING PANEL -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    Database Cleaning
+                </h2>
+
+                <p>
+                    Scan the database to identify
+                    redundant records.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="status-box">
+
+            <div class="status-dot"></div>
+
+            <div>
+
+                <strong>
+                    Cleaning System Ready
+                </strong>
+
+                <p>
+                    Click the button below to scan
+                    the database for duplicate records.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <br>
+
+
+        <button
+            id="scanButton"
+            class="delete-button"
+            type="button">
+
+            Scan Database
+
+        </button>
+
+
+        <div id="result"
+             style="margin-top:20px;">
+
+        </div>
+
+    </section>
+
+
+    <!-- CLEANING INFORMATION -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+                Cleaning Process
+            </h2>
+
+        </div>
+
+
+        <div class="stats">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    1
+                </div>
+
+                <div>
+
+                    <p>
+                        Scan
+                    </p>
+
+                    <strong>
+                        Check database records
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    2
+                </div>
+
+                <div>
+
+                    <p>
+                        Detect
+                    </p>
+
+                    <strong>
+                        Find redundant data
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    3
+                </div>
+
+                <div>
+
+                    <p>
+                        Clean
+                    </p>
+
+                    <strong>
+                        Remove unnecessary data
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    4
+                </div>
+
+                <div>
+
+                    <p>
+                        Verify
+                    </p>
+
+                    <strong>
+                        Keep unique records
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        Data Redundancy Removal System
+        © 2026
+
+    </footer>
+
+
+</main>
+```
+
+</div>
+
+<script>
+
+const scanButton = document.getElementById("scanButton");
+const result = document.getElementById("result");
+
+scanButton.addEventListener("click", async function () {
+
+    scanButton.disabled = true;
+    scanButton.textContent = "Scanning...";
+
+    result.innerHTML = `
+        <div class="status-box">
+            <div class="status-dot"></div>
+            <div>
+                <strong>Scanning Database...</strong>
+                <p>Please wait while the system checks for duplicate data.</p>
+            </div>
+        </div>
+    `;
+
+    try {
+
+        const response = await fetch("/cleaning/scan");
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.message || "Database scan failed."
+            );
+        }
+
+        if (data.duplicateGroups === 0) {
+
+            result.innerHTML = `
+                <div class="status-box">
+                    <div class="status-dot"></div>
+                    <div>
+                        <strong>No Duplicate Data Found</strong>
+                        <p>
+                            The database is clean.
+                            No redundant records were detected.
+                        </p>
+                    </div>
+                </div>
+            `;
+
+        } else {
+
+            let duplicateHTML = "";
+
+            data.duplicates.forEach(function (item) {
+
+                duplicateHTML += `
+                    <p>
+                        <strong>Email:</strong>
+                        ${item.email}
+                        &nbsp; | &nbsp;
+                        <strong>Occurrences:</strong>
+                        ${item.count}
+                    </p>
+                `;
+
+            });
+
+            result.innerHTML = `
+                <div class="status-box">
+                    <div class="status-dot"></div>
+                    <div>
+                        <strong>
+                            Duplicate Data Found
+                        </strong>
+
+                        <p>
+                            ${data.duplicateGroups}
+                            duplicate group(s) detected.
+                        </p>
+
+                        ${duplicateHTML}
+
+                    </div>
+                </div>
+            `;
+
+        }
+
+    } catch (error) {
+
+        console.error("Cleaning scan error:", error);
+
+        result.innerHTML = `
+            <div class="status-box">
+                <div class="status-dot"></div>
+                <div>
+                    <strong>
+                        Scan Failed
+                    </strong>
+
+                    <p>
+                        Unable to scan the database.
+                        Please check the server.
+                    </p>
+                </div>
+            </div>
+        `;
+
+    } finally {
+
+        scanButton.disabled = false;
+        scanButton.textContent = "Scan Database";
+
+    }
+
+});
+
+</script>
+
+
+</body>
+
+</html>

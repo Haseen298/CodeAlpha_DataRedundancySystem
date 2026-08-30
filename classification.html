@@ -1,0 +1,472 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DRRS - Classification</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">DR</div>
+
+            <div>
+                <h2>DRRS</h2>
+                <span>Cloud Data System</span>
+            </div>
+        </div>
+
+        <nav>
+
+            <a href="index.html">
+                Dashboard
+            </a>
+
+            <a href="add-data.html">
+                Add Data
+            </a>
+
+            <a href="records.html">
+                Verified Records
+            </a>
+
+            <a href="classification.html" class="active">
+                Classification
+            </a>
+
+            <a href="validation.html">
+                Validation Report
+            </a>
+
+            <a href="status.html">
+                System Status
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Data Redundancy</p>
+            <small>Removal System v1.0</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h1>Classification History</h1>
+
+                <p>
+                    Complete history of data validation.
+                </p>
+            </div>
+
+            <div class="system-badge">
+                <span></span>
+                System Online
+            </div>
+
+        </header>
+
+
+        <!-- TABLE -->
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Data Classification</h2>
+
+                    <p>
+                        Every submitted record is classified
+                        by the validation system.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Classification</th>
+                            <th>Date & Time</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="classificationTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- INFORMATION -->
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <h2>
+                    Classification Types
+                </h2>
+
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        U
+                    </div>
+
+                    <div>
+                        <p>UNIQUE</p>
+
+                        <strong>
+                            Verified new data
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        R
+                    </div>
+
+                    <div>
+                        <p>REDUNDANT</p>
+
+                        <strong>
+                            Duplicate data detected
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        FP
+                    </div>
+
+                    <div>
+                        <p>FALSE POSITIVE</p>
+
+                        <strong>
+                            Invalid data detected
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SYSTEM INFORMATION -->
+        <section class="panel">
+
+            <div class="status-box">
+
+                <div class="status-dot"></div>
+
+                <div>
+
+                    <strong>
+                        Automatic Classification Active
+                    </strong>
+
+                    <p>
+                        The system automatically records every
+                        validation result in the classification history.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            Data Redundancy Removal System © 2026
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   LOAD CLASSIFICATION DATA
+===================================================== */
+
+async function loadClassifications() {
+
+    const table =
+        document.getElementById("classificationTable");
+
+    table.innerHTML = `
+        <tr>
+            <td colspan="5">
+                Loading classification data...
+            </td>
+        </tr>
+    `;
+
+
+    try {
+
+        const response =
+            await fetch("/classifications", {
+                method: "GET",
+                cache: "no-store"
+            });
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Server returned error " + response.status
+            );
+
+        }
+
+
+        const records =
+            await response.json();
+
+
+        table.innerHTML = "";
+
+
+        /* NO DATA */
+
+        if (!Array.isArray(records) || records.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="5">
+                        No classification records found.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+
+        /* DISPLAY DATA */
+
+        records.forEach(function(record) {
+
+            const row =
+                document.createElement("tr");
+
+
+            const idCell =
+                document.createElement("td");
+
+            idCell.textContent =
+                record.id ?? "";
+
+
+            const nameCell =
+                document.createElement("td");
+
+            nameCell.textContent =
+                record.name ?? "";
+
+
+            const emailCell =
+                document.createElement("td");
+
+            emailCell.textContent =
+                record.email ?? "";
+
+
+            const classificationCell =
+                document.createElement("td");
+
+
+            const badge =
+                document.createElement("span");
+
+
+            const classification =
+                String(
+                    record.classification || ""
+                ).toUpperCase();
+
+
+            badge.textContent =
+                classification;
+
+
+            if (classification === "UNIQUE") {
+
+                badge.className =
+                    "classification-unique";
+
+            }
+
+            else if (classification === "REDUNDANT") {
+
+                badge.className =
+                    "classification-redundant";
+
+            }
+
+            else {
+
+                badge.className =
+                    "classification-false";
+
+            }
+
+
+            classificationCell.appendChild(badge);
+
+
+            const dateCell =
+                document.createElement("td");
+
+
+            if (record.created_at) {
+
+                const date =
+                    new Date(record.created_at);
+
+
+                if (!isNaN(date.getTime())) {
+
+                    dateCell.textContent =
+                        date.toLocaleString();
+
+                }
+
+                else {
+
+                    dateCell.textContent =
+                        record.created_at;
+
+                }
+
+            }
+
+            else {
+
+                dateCell.textContent =
+                    "-";
+
+            }
+
+
+            row.appendChild(idCell);
+            row.appendChild(nameCell);
+            row.appendChild(emailCell);
+            row.appendChild(classificationCell);
+            row.appendChild(dateCell);
+
+
+            table.appendChild(row);
+
+        });
+
+
+        console.log(
+            "Classification records loaded:",
+            records.length
+        );
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            "Classification loading error:",
+            error
+        );
+
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="5">
+                    Unable to load classification data.
+                    Please check that the server is running.
+                </td>
+            </tr>
+        `;
+
+    }
+
+}
+
+
+/* =====================================================
+   LOAD WHEN PAGE OPENS
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        loadClassifications();
+
+    }
+);
+
+
+/* =====================================================
+   AUTO REFRESH
+===================================================== */
+
+setInterval(
+    loadClassifications,
+    5000
+);
+
+</script>
+
+</body>
+</html>
+```

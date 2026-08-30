@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DRRS - Validation Report</title>
+
+<link rel="stylesheet" href="style.css">
+```
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            DR
+        </div>
+
+        <div>
+
+            <h2>DRRS</h2>
+
+            <span>Cloud Data System</span>
+
+        </div>
+
+    </div>
+
+
+    <nav>
+
+        <a href="index.html">
+            Dashboard
+        </a>
+
+        <a href="add-data.html">
+            Add Data
+        </a>
+
+        <a href="verified-records.html">
+            Verified Records
+        </a>
+
+        <a href="classification.html">
+            Classification
+        </a>
+
+        <a href="validation.html" class="active">
+            Validation Report
+        </a>
+
+        <a href="system-status.html">
+            System Status
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <p>Data Redundancy</p>
+
+        <small>
+            Removal System v1.0
+        </small>
+
+    </div>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <div>
+
+            <h1>
+                Validation Report
+            </h1>
+
+            <p>
+                View complete data validation results.
+            </p>
+
+        </div>
+
+
+        <div class="system-badge">
+
+            <span></span>
+
+            System Online
+
+        </div>
+
+    </header>
+
+
+    <!-- REPORT STATISTICS -->
+
+    <section class="stats">
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                TC
+            </div>
+
+            <div>
+
+                <p>
+                    Total Checks
+                </p>
+
+                <h2 id="totalChecks">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                U
+            </div>
+
+            <div>
+
+                <p>
+                    Unique Records
+                </p>
+
+                <h2 id="uniqueRecords">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                R
+            </div>
+
+            <div>
+
+                <p>
+                    Redundant Records
+                </p>
+
+                <h2 id="redundantRecords">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                FP
+            </div>
+
+            <div>
+
+                <p>
+                    False Positives
+                </p>
+
+                <h2 id="falsePositiveRecords">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- PERCENTAGE REPORT -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+                Validation Performance
+            </h2>
+
+            <p>
+                Percentage distribution of processed data.
+            </p>
+
+        </div>
+
+
+        <div class="stats">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    U
+                </div>
+
+                <div>
+
+                    <p>
+                        Unique Percentage
+                    </p>
+
+                    <h2>
+                        <span id="uniquePercentage">0.0</span>%
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    R
+                </div>
+
+                <div>
+
+                    <p>
+                        Redundant Percentage
+                    </p>
+
+                    <h2>
+                        <span id="redundantPercentage">0.0</span>%
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    FP
+                </div>
+
+                <div>
+
+                    <p>
+                        False Positive Percentage
+                    </p>
+
+                    <h2>
+                        <span id="falsePositivePercentage">0.0</span>%
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- INFORMATION -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+                Validation Process
+            </h2>
+
+            <p>
+                The system automatically checks every submitted record.
+            </p>
+
+        </div>
+
+
+        <div class="status-box">
+
+            <div class="status-dot"></div>
+
+            <div>
+
+                <strong>
+                    Automatic Validation Active
+                </strong>
+
+                <p>
+                    Unique data is stored in verified records.
+                    Duplicate data is classified as redundant,
+                    while invalid data is classified as false positive.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        Data Redundancy Removal System
+        © 2026
+
+    </footer>
+
+</main>
+```
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+async function loadValidationReport() {
+
+    try {
+
+        const response = await fetch("/validation-report", {
+            method: "GET",
+            cache: "no-store"
+        });
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Validation report request failed."
+            );
+
+        }
+
+
+        const data = await response.json();
+
+
+        document.getElementById("totalChecks").textContent =
+            data.totalChecks ?? 0;
+
+
+        document.getElementById("uniqueRecords").textContent =
+            data.uniqueRecords ?? 0;
+
+
+        document.getElementById("redundantRecords").textContent =
+            data.redundantRecords ?? 0;
+
+
+        document.getElementById("falsePositiveRecords").textContent =
+            data.falsePositiveRecords ?? 0;
+
+
+        document.getElementById("uniquePercentage").textContent =
+            data.uniquePercentage ?? "0.0";
+
+
+        document.getElementById("redundantPercentage").textContent =
+            data.redundantPercentage ?? "0.0";
+
+
+        document.getElementById("falsePositivePercentage").textContent =
+            data.falsePositivePercentage ?? "0.0";
+
+
+        console.log("✅ Validation report loaded successfully.");
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "❌ Validation report error:",
+            error
+        );
+
+    }
+
+}
+
+
+/* LOAD REPORT */
+
+loadValidationReport();
+
+
+/* AUTO REFRESH EVERY 5 SECONDS */
+
+setInterval(
+    loadValidationReport,
+    5000
+);
+
+</script>
+
+</body>
+
+</html>

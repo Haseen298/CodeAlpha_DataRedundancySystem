@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>DRRS - System Status</title>
+
+<link rel="stylesheet" href="/style.css">
+```
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            DR
+        </div>
+
+        <div>
+
+            <h2>DRRS</h2>
+
+            <span>
+                Cloud Data System
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <nav>
+
+        <a href="/index.html">
+            Dashboard
+        </a>
+
+        <a href="/add-data.html">
+            Add Data
+        </a>
+
+        <a href="/records.html">
+            Verified Records
+        </a>
+
+        <a href="/classification.html">
+            Classification
+        </a>
+
+        <a href="/validation.html">
+            Validation Report
+        </a>
+
+        <a href="/status.html" class="active">
+            System Status
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <p>
+            Data Redundancy
+        </p>
+
+        <small>
+            Removal System v1.0
+        </small>
+
+    </div>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <div>
+
+            <h1>
+                System Status
+            </h1>
+
+            <p>
+                Monitor server and database connectivity.
+            </p>
+
+        </div>
+
+
+        <div class="system-badge">
+
+            <span id="topStatusDot"></span>
+
+            <span id="topStatus">
+                Checking...
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <!-- SYSTEM STATUS -->
+
+    <section class="stats">
+
+
+        <!-- SERVER -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                S
+            </div>
+
+            <div>
+
+                <p>
+                    Server
+                </p>
+
+                <h2 id="serverStatus">
+                    Checking...
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- DATABASE -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                DB
+            </div>
+
+            <div>
+
+                <p>
+                    Database
+                </p>
+
+                <h2 id="databaseStatus">
+                    Checking...
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- SYSTEM -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                ON
+            </div>
+
+            <div>
+
+                <p>
+                    System
+                </p>
+
+                <h2 id="systemStatus">
+                    Checking...
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- RECORDS -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                R
+            </div>
+
+            <div>
+
+                <p>
+                    Records
+                </p>
+
+                <h2 id="recordCount">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONNECTION INFORMATION -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    Connection Information
+                </h2>
+
+                <p>
+                    Current system connection details.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="status-box">
+
+            <div class="status-dot"
+                 id="databaseDot">
+            </div>
+
+            <div>
+
+                <strong id="connectionMessage">
+                    Checking database connection...
+                </strong>
+
+                <p>
+                    The system automatically checks
+                    the Aiven MySQL database connection.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SYSTEM DETAILS -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    System Information
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    DB
+                </div>
+
+                <div>
+
+                    <p>
+                        Database
+                    </p>
+
+                    <strong id="databaseName">
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    H
+                </div>
+
+                <div>
+
+                    <p>
+                        Host
+                    </p>
+
+                    <strong id="databaseHost">
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    T
+                </div>
+
+                <div>
+
+                    <p>
+                        Server Time
+                    </p>
+
+                    <strong id="serverTime">
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        Data Redundancy Removal System
+        © 2026
+
+    </footer>
+
+</main>
+```
+
+</div>
+
+<script>
+
+/* =========================================
+   LOAD SYSTEM STATUS
+========================================= */
+
+async function loadSystemStatus() {
+
+    try {
+
+        const response =
+            await fetch("/system-status");
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Status request failed"
+            );
+
+        }
+
+        const data =
+            await response.json();
+
+
+        /* SERVER */
+
+        document.getElementById(
+            "serverStatus"
+        ).textContent =
+            data.server || "Unknown";
+
+
+        /* DATABASE */
+
+        document.getElementById(
+            "databaseStatus"
+        ).textContent =
+            data.database || "Unknown";
+
+
+        /* SYSTEM */
+
+        document.getElementById(
+            "systemStatus"
+        ).textContent =
+            data.system || "Unknown";
+
+
+        /* TOP STATUS */
+
+        document.getElementById(
+            "topStatus"
+        ).textContent =
+            data.system || "Unknown";
+
+
+        /* CONNECTION MESSAGE */
+
+        if (
+            data.database === "Connected"
+        ) {
+
+            document.getElementById(
+                "connectionMessage"
+            ).textContent =
+                "Aiven MySQL database is connected successfully.";
+
+        } else {
+
+            document.getElementById(
+                "connectionMessage"
+            ).textContent =
+                "Database connection failed.";
+
+        }
+
+
+        /* DATABASE NAME */
+
+        document.getElementById(
+            "databaseName"
+        ).textContent =
+            data.databaseName || "-";
+
+
+        /* DATABASE HOST */
+
+        document.getElementById(
+            "databaseHost"
+        ).textContent =
+            data.host || "-";
+
+
+        /* SERVER TIME */
+
+        document.getElementById(
+            "serverTime"
+        ).textContent =
+            new Date().toLocaleString();
+
+
+        /* RECORD COUNT */
+
+        loadRecordCount();
+
+
+    } catch (error) {
+
+        console.error(
+            "System status error:",
+            error
+        );
+
+
+        document.getElementById(
+            "serverStatus"
+        ).textContent =
+            "Error";
+
+
+        document.getElementById(
+            "databaseStatus"
+        ).textContent =
+            "Disconnected";
+
+
+        document.getElementById(
+            "systemStatus"
+        ).textContent =
+            "Offline";
+
+
+        document.getElementById(
+            "topStatus"
+        ).textContent =
+            "Offline";
+
+
+        document.getElementById(
+            "connectionMessage"
+        ).textContent =
+            "Unable to connect to the server.";
+
+    }
+
+}
+
+
+/* =========================================
+   LOAD RECORD COUNT
+========================================= */
+
+async function loadRecordCount() {
+
+    try {
+
+        const response =
+            await fetch("/users");
+
+        const users =
+            await response.json();
+
+        if (Array.isArray(users)) {
+
+            document.getElementById(
+                "recordCount"
+            ).textContent =
+                users.length;
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Record count error:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   INITIAL LOAD
+========================================= */
+
+loadSystemStatus();
+
+
+/* =========================================
+   AUTO REFRESH
+========================================= */
+
+setInterval(
+    loadSystemStatus,
+    5000
+);
+
+</script>
+
+</body>
+
+</html>

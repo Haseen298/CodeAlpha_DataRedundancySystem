@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>DRRS - Clear Data</title>
+
+<link rel="stylesheet" href="/style.css">
+```
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            DR
+        </div>
+
+        <div>
+            <h2>DRRS</h2>
+            <span>Cloud Data System</span>
+        </div>
+
+    </div>
+
+    <nav>
+
+        <a href="/">
+            Dashboard
+        </a>
+
+        <a href="/add-data.html">
+            Add Data
+        </a>
+
+        <a href="/records.html">
+            Verified Records
+        </a>
+
+        <a href="/classification.html">
+            Classification
+        </a>
+
+        <a href="/validation.html">
+            Validation Report
+        </a>
+
+        <a href="/status.html">
+            System Status
+        </a>
+
+        <a href="/clear-data.html" class="active">
+            Clear Data
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <p>Data Redundancy</p>
+
+        <small>
+            Removal System v1.0
+        </small>
+
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <header class="topbar">
+
+        <div>
+
+            <h1>
+                Clear System Data
+            </h1>
+
+            <p>
+                Manage and remove stored system data.
+            </p>
+
+        </div>
+
+        <div class="system-badge">
+
+            <span></span>
+
+            System Online
+
+        </div>
+
+    </header>
+
+
+    <!-- WARNING -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    ⚠️ Clear All Data
+                </h2>
+
+                <p>
+                    This operation will permanently remove
+                    all records from the system database.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="status-box">
+
+            <div class="status-dot"></div>
+
+            <div>
+
+                <strong>
+                    Database Cleanup
+                </strong>
+
+                <p>
+                    The following tables will be cleared:
+                </p>
+
+                <p>
+                    • Verified Users<br>
+                    • Duplicate Logs<br>
+                    • Classification History
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <br>
+
+
+        <button
+            id="clearButton"
+            class="primary-button"
+            type="button"
+        >
+            Clear All System Data
+        </button>
+
+
+        <div id="message"></div>
+
+    </section>
+
+
+    <!-- INFORMATION -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+                Important Information
+            </h2>
+
+        </div>
+
+        <p>
+            Clearing the database does not delete your HTML,
+            CSS, JavaScript, or server files. It only removes
+            records stored in the Aiven MySQL database.
+        </p>
+
+    </section>
+
+
+    <footer>
+
+        Data Redundancy Removal System
+        © 2026
+
+    </footer>
+
+</main>
+```
+
+</div>
+
+<script>
+
+const clearButton =
+    document.getElementById("clearButton");
+
+const message =
+    document.getElementById("message");
+
+
+clearButton.addEventListener("click", async function () {
+
+    const confirmation = confirm(
+        "WARNING!\n\n" +
+        "This will permanently delete ALL system data.\n\n" +
+        "Do you really want to continue?"
+    );
+
+
+    if (!confirmation) {
+
+        return;
+
+    }
+
+
+    const secondConfirmation = confirm(
+        "Please confirm again.\n\n" +
+        "ALL users, duplicate logs and classification history will be deleted."
+    );
+
+
+    if (!secondConfirmation) {
+
+        return;
+
+    }
+
+
+    clearButton.disabled = true;
+
+    clearButton.textContent =
+        "Clearing Data...";
+
+
+    try {
+
+        const response =
+            await fetch("/clear-data", {
+
+                method: "DELETE"
+
+            });
+
+
+        const data =
+            await response.json();
+
+
+        message.textContent =
+            data.message;
+
+
+        if (response.ok) {
+
+            message.style.marginTop = "20px";
+
+            message.style.fontWeight = "bold";
+
+            clearButton.textContent =
+                "Data Cleared Successfully";
+
+        } else {
+
+            clearButton.disabled = false;
+
+            clearButton.textContent =
+                "Clear All System Data";
+
+        }
+
+
+    } catch (error) {
+
+        console.error(
+            "Clear data error:",
+            error
+        );
+
+
+        message.textContent =
+            "Unable to connect to the server.";
+
+
+        clearButton.disabled = false;
+
+        clearButton.textContent =
+            "Clear All System Data";
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>
